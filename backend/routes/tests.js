@@ -53,7 +53,9 @@ router.post('/:sessionId/answer', async (req, res) => {
         const { sessionId } = req.params;
         const { questionId, userAnswer } = req.body;
 
-        if (userAnswer === undefined || userAnswer < 0 || userAnswer > 3) {
+        // Ensure userAnswer is a number
+        const numericUserAnswer = parseInt(userAnswer);
+        if (isNaN(numericUserAnswer) || numericUserAnswer < 0 || numericUserAnswer > 3) {
             return res.status(400).json({ message: 'Valid answer (0-3) is required' });
         }
 
@@ -82,8 +84,8 @@ router.post('/:sessionId/answer', async (req, res) => {
         }
 
         // Update the answer
-        testSession.questions[questionIndex].userAnswer = userAnswer;
-        testSession.questions[questionIndex].isCorrect = (userAnswer === question.correctAnswer);
+        testSession.questions[questionIndex].userAnswer = numericUserAnswer;
+        testSession.questions[questionIndex].isCorrect = (numericUserAnswer === question.correctAnswer);
 
         await testSession.save();
 

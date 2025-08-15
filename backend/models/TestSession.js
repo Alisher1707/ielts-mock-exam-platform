@@ -57,7 +57,8 @@ const testSessionSchema = new mongoose.Schema({
 // Calculate score and percentage before saving
 testSessionSchema.pre('save', function(next) {
     if (this.isCompleted) {
-        this.score = this.questions.filter(q => q.isCorrect).length;
+        // Only count answered questions as correct
+        this.score = this.questions.filter(q => q.userAnswer !== undefined && q.isCorrect === true).length;
         this.totalQuestions = this.questions.length;
         this.percentage = this.totalQuestions > 0 ? Math.round((this.score / this.totalQuestions) * 100) : 0;
         

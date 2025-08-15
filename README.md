@@ -71,7 +71,6 @@ npm install
 # .env faylni sozlang
 MONGODB_URI=mongodb://localhost:27017/ielts-mock-exam
 PORT=5000
-JWT_SECRET=your_jwt_secret_key_here
 
 # Sample data yuklab oling (ixtiyoriy)
 npm run seed
